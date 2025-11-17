@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Đăng ký{% endblock %}
+{% block header %}Đăng ký{% endblock %}
+{% block subtitle %}Tạo tài khoản mới để bắt đầu chơi Tài Xỉu.{% endblock %}
+
+{% block content %}
+<form method="post">
+    <label for="username">Tài khoản</label>
+    <input id="username" name="username" type="text" required>
+
+    <label for="password">Mật khẩu</label>
+    <input id="password" name="password" type="password" required>
+
+    <button type="submit">Tạo tài khoản</button>
+</form>
+
+<a class="link-small" href="/login">Đã có tài khoản? Đăng nhập</a>
+{% endblock %}

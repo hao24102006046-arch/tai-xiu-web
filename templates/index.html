@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Tài Xỉu - Chơi{% endblock %}
+
+{% block header %}Bàn Tài Xỉu{% endblock %}
+
+{% block subtitle %}
+Chọn cửa, đặt cược và lắc xúc xắc. Xu ảo, vui là chính 😄
+{% endblock %}
+
+{% block nav %}
+<nav>
+    <a href="/">Chơi</a>
+    <a href="/nap">Nạp tiền</a>
+    <a href="/rut">Rút tiền</a>
+    <a href="/logout">Đăng xuất</a>
+</nav>
+<div class="balance">
+    <span class="balance-label">Số dư hiện tại</span>
+    <span class="balance-value">{{ sodu }} xu</span>
+</div>
+{% endblock %}
+
+{% block content %}
+    {% if message %}
+        <div class="message {% if 'WIN' in message or 'thắng' in message %}win{% elif 'THUA' in message or 'thua' in message %}lose{% else %}info{% endif %}">
+            {{ message }}
+        </div>
+    {% endif %}
+
+    <form method="post">
+        <label for="cuoc">Tiền cược (xu):</label>
+        <input type="number" id="cuoc" name="cuoc" min="1" required>
+
+        <label>Chọn cửa:</label>
+        <div class="radio-group">
+            <label><input type="radio" name="bet" value="tai" required> Tài (11 - 17)</label>
+            <label><input type="radio" name="bet" value="xiu"> Xỉu (4 - 10)</label>
+        </div>
+
+        <button type="submit">Lắc xúc xắc 🎯</button>
+    </form>
+
+    {% if dice %}
+    <div class="result">
+        <div class="dice">Xúc xắc: {{ dice }}</div>
+        <div>Tổng điểm: <b>{{ tong }}</b></div>
+        <div>
+            Kết quả:
+            <b>
+                {% if result == 'tai' %}TÀI{% elif result == 'xiu' %}XỈU{% endif %}
+            </b>
+        </div>
+    </div>
+    {% endif %}
+{% endblock %}

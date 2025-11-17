@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Nạp tiền{% endblock %}
+{% block header %}Nạp xu{% endblock %}
+{% block subtitle %}Thêm xu ảo vào tài khoản để tiếp tục chiến.{% endblock %}
+
+{% block nav %}
+<nav>
+    <a href="/">Chơi</a>
+    <a href="/nap">Nạp tiền</a>
+    <a href="/rut">Rút tiền</a>
+    <a href="/logout">Đăng xuất</a>
+</nav>
+{% endblock %}
+
+{% block content %}
+    {% if message %}
+        <div class="message info">{{ message }}</div>
+    {% endif %}
+
+    <form method="post">
+        <label for="so_tien">Nhập số xu muốn nạp:</label>
+        <input type="number" id="so_tien" name="so_tien" min="1" required>
+
+        <button type="submit">Nạp xu</button>
+    </form>
+
+    <a class="link-small" href="/">← Quay lại bàn chơi</a>
+{% endblock %}
